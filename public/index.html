@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekend goals player</title>
+<meta name="claude:search" content="A football highlights app with two tabs: one weekend of English top-flight goals and a European club competition matchday. Pick a match or part to jump to it in the highlights video, then check the league table with each team's last five results and next fixture. Each tab is styled in colours close to its competition's, like a sports app's match centre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#38003c;--deep:#26002a;--card:#4b0a51;--line:#6b2a72;--ink:#fff;--mute:#e3cfe6;--acc:#e90052;--lime:#00ff85;--w:#00ff85;--wi:#1a0020;--d:#b9aabb;--l:#e90052}
+:root.cl{--bg:#0b1d5c;--deep:#061340;--card:#16307a;--line:#2d4a9e;--mute:#c6d0f2;--acc:#2f8cff;--lime:#bfe3ff;--w:#3fd68f;--wi:#06210f;--d:#aab4d4;--l:#ff5c6c}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num,.score,.t{font-family:"Barlow Condensed","Arial Narrow",sans-serif}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--deep);padding-bottom:18px}
+header .hd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0;font-weight:700}
+h2{font-size:clamp(28px,3.4vw,36px);line-height:1.05;margin:0 0 6px}
+.sub{color:var(--mute);margin:6px 0 0}
+.tot{display:flex;gap:28px}
+.tot div{text-align:right}.tot .num{font-size:40px;line-height:1;font-weight:700}.tot .num.g{color:var(--lime)}
+.tot small{display:block;color:var(--mute);font-size:13px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tabs a{font:600 15px Inter,sans-serif;color:var(--mute);text-decoration:none;padding:10px 16px;border-radius:999px;border:1px solid var(--line);min-height:44px;display:inline-flex;align-items:center}
+.tabs a.on{background:var(--ink);color:var(--deep);border-color:var(--ink)}
+.jump{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:15px}
+.jump a{color:var(--mute)}
+main .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){main .wrap{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+.stage>div,#yt{position:absolute;inset:0;width:100%;height:100%}
+#poster{display:none}
+#poster svg{position:absolute;inset:0;width:100%;height:100%}
+#poster .ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(14px,3vw,28px);gap:10px}
+#poster .lbl{color:#e8f2ec;font-size:14px}
+#poster .big{font-family:"Barlow Condensed",sans-serif;font-size:clamp(28px,5vw,48px);line-height:1;font-weight:700}
+a.btn,button{font:600 16px Inter,sans-serif;min-height:44px;padding:10px 18px;border-radius:999px;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+a.btn{background:var(--acc);color:#fff;align-self:flex-start}
+button{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.now{flex:1 1 220px;color:var(--mute);font-size:15px}.now b{color:var(--ink)}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+.list{display:flex;flex-direction:column;gap:8px;max-height:640px;overflow:auto}
+input#q{width:100%;font:16px Inter,sans-serif;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--deep);color:var(--ink);margin-bottom:8px}
+.m{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid transparent;color:var(--ink);text-decoration:none;min-height:60px}
+.m:hover{border-color:var(--line)}
+.m.on{border-color:var(--acc);background:var(--line)}
+.m .t{font-size:20px;color:var(--lime);font-weight:600}
+.m .teams{display:flex;flex-direction:column;line-height:1.3;font-weight:500}
+.m .score{font-size:26px;font-weight:700;display:flex;flex-direction:column;line-height:1.05;text-align:right}
+.gl{font:13px Inter,sans-serif;color:var(--mute);display:block}
+.tl{display:flex;height:44px;border-radius:10px;overflow:hidden;gap:2px;margin-top:12px}
+.tl a{flex-basis:0;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;text-decoration:none;padding:0 6px;font:600 13px Inter,sans-serif;background:var(--card);color:var(--mute)}
+.tl a.on{background:var(--acc);color:#fff}
+.bars{display:grid;gap:8px;margin-top:14px}
+.bar{display:grid;grid-template-columns:minmax(120px,260px) minmax(0,1fr);gap:12px;align-items:center}
+.bar span{font-size:15px}
+.bar i{display:block;height:26px;background:var(--card);border-radius:6px;position:relative}
+.bar i b{position:absolute;inset:0 auto 0 0;background:var(--lime);border-radius:6px}
+.bar i em{position:absolute;left:8px;top:1px;font:700 18px "Barlow Condensed",sans-serif;color:var(--wi);font-style:normal}
+.bar.top i b{background:var(--acc)}.bar.top i em{color:#fff}
+.hl{margin:10px 0 0;color:var(--mute);max-width:70ch}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-variant-numeric:tabular-nums}
+th{font:600 13px Inter,sans-serif;color:var(--mute);text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:9px 6px;text-align:right;border-bottom:1px solid var(--line)}
+th:nth-child(2),td:nth-child(2),th:last-child,td:last-child,th.f,td.f{text-align:left}
+td:first-child{font:700 18px "Barlow Condensed",sans-serif;border-left:4px solid transparent;padding-left:10px;text-align:left}
+td.tm{font-weight:600}
+td.pts{font:700 20px "Barlow Condensed",sans-serif}
+tr.z1 td:first-child{border-left-color:var(--lime)}
+tr.z2 td:first-child{border-left-color:var(--acc)}
+tr.z3 td:first-child{border-left-color:var(--d)}
+tr.hit td{background:var(--card)}
+.fm{display:inline-flex;gap:3px}
+.fm i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:5px;font:700 12px Inter,sans-serif;font-style:normal;color:#fff;background:var(--l)}
+.fm i.W{background:var(--w);color:var(--wi)}.fm i.D{background:var(--d);color:#111}
+.nx{color:var(--mute);font-size:14px;white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:14px;color:var(--mute)}
+.key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--c)}
+@media(max-width:640px){.hide-s{display:none}td,th{padding:8px 4px}}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px;margin-top:16px}
+.res div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;background:var(--card);border-radius:10px;padding:10px 14px}
+.res b{font:700 20px "Barlow Condensed",sans-serif;text-align:right}
+footer.band{background:var(--deep);color:var(--mute);font-size:14px}
+footer a{color:var(--ink)}
+@media(max-width:520px){.bar{grid-template-columns:minmax(0,1fr)}.tot{gap:18px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <nav class="tabs" id="tabs" aria-label="Competition">
+    <a href="#premier-league" data-c="pl">Premier League</a>
+    <a href="#champions-league" data-c="cl">Champions League</a>
+  </nav>
+  <div class="hd">
+    <div>
+      <h1 id="h1">Goals of the week</h1>
+      <p class="sub" id="hsub"></p>
+    </div>
+    <div class="tot" id="tot"></div>
+  </div>
+  <nav class="jump" aria-label="On this page"><a href="#watch" data-j>Watch</a><a href="#table-sec" data-j>Table and form</a><a href="#goals-sec" data-j>Goals by match</a></nav>
+</div></header>
+
+<main class="band" id="watch"><div class="wrap">
+  <section>
+    <div class="stage">
+      <div id="yt"></div>
+      <div id="poster">
+        <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05140e"/><stop offset="1" stop-color="#0f3a28"/></linearGradient>
+          <radialGradient id="fl" cx=".5" cy="0" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+          <rect width="640" height="360" fill="url(#sky)"/>
+          <rect width="640" height="360" fill="url(#fl)"/>
+          <path d="M0 190 L640 190 L640 360 L0 360Z" fill="#13472f"/>
+          <path d="M0 220h640v28H0zM0 276h640v32H0z" fill="#17553a"/>
+          <g stroke="#e9f5ee" stroke-opacity=".55" stroke-width="2" fill="none">
+            <path d="M40 200 L600 200 L640 360 L0 360Z"/><path d="M320 200v160"/><ellipse cx="320" cy="262" rx="70" ry="22"/>
+            <path d="M470 200 L560 200 L580 270 L486 270Z"/>
+          </g>
+          <rect x="548" y="168" width="54" height="32" fill="none" stroke="#fff" stroke-width="3"/><path d="M548 168l8 6h38l8-6" stroke="#fff" stroke-opacity=".4" fill="none"/>
+          <circle cx="520" cy="236" r="9" fill="#fff"/><path d="M514 233l6-3 6 3-2 6h-8z" fill="#0c2a1e" opacity=".7"/>
+          <ellipse cx="520" cy="250" rx="11" ry="3" fill="#000" opacity=".35"/>
+          <g fill="#fff" opacity=".9"><circle cx="90" cy="40" r="4"/><circle cx="104" cy="40" r="4"/><circle cx="118" cy="40" r="4"/><circle cx="522" cy="40" r="4"/><circle cx="536" cy="40" r="4"/><circle cx="550" cy="40" r="4"/></g>
+        </svg>
+        <div class="ov">
+          <span class="lbl" id="plbl">Ready to watch</span>
+          <span class="big" id="pbig"></span>
+          <a class="btn" id="pgo" href="https://www.youtube.com/" target="_blank" rel="noopener">▶ Watch on YouTube</a>
+        </div>
+      </div>
+    </div>
+    <div class="ctl">
+      <button id="prev" aria-label="Previous">‹ Prev</button>
+      <button id="next" aria-label="Next">Next ›</button>
+      <span class="now" id="now"></span>
+    </div>
+    <div class="tl" id="tl" aria-label="Video timeline"></div>
+    <p class="note" id="mode"></p>
+  </section>
+
+  <aside>
+    <input id="q" type="search" placeholder="Find a team" aria-label="Find a team">
+    <div class="list" id="list"></div>
+  </aside>
+</div></main>
+
+<section class="band" id="table-sec" style="background:var(--deep)"><div class="wrap">
+  <h2 id="th2"></h2>
+  <p class="sub" id="thsub"></p>
+  <div class="scroll"><table id="tbl"></table></div>
+  <div class="key" id="key"></div>
+</div></section>
+
+<section class="band" id="goals-sec"><div class="wrap">
+  <h2 id="h2"></h2>
+  <p class="sub" id="h2sub"></p>
+  <div class="bars" id="bars"></div>
+  <p class="hl" id="notes"></p>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <p id="upd" style="margin:0 0 6px"></p>
+  Demo app. Videos belong to their owners and play through YouTube’s own player; nothing is downloaded or re-hosted. Tables and form come from the competitions’ public websites. Not affiliated with any league or competition organiser.
+  <a id="ext" href="https://www.youtube.com/" target="_blank" rel="noopener">Open this video on YouTube</a>
+</div></footer>
+
+<script id="seed" type="application/json">{"comps":{"pl":{"competition":"Premier League","vid":"TFIhX9GYG6k","title":"EVERY Goal From The Weekend’s Matches | 2026/27 Premier League Highlights","published":"2026-12-14T00:44:37+00:00","len":257,"chapters":[{"t":0,"h":"Fulham","hs":0,"as":2,"a":"Brentford"},{"t":27,"h":"Ipswich","hs":0,"as":3,"a":"Newcastle"},{"t":58,"h":"Man City","hs":3,"as":3,"a":"Chelsea"},{"t":91,"h":"Arsenal","hs":4,"as":1,"a":"Bournemouth"},{"t":120,"h":"Brighton","hs":2,"as":1,"a":"Everton"},{"t":141,"h":"Sunderland","hs":2,"as":2,"a":"Nottingham Forest"},{"t":183,"h":"Coventry","hs":0,"as":6,"a":"Aston Villa"},{"t":220,"h":"Crystal Palace","hs":2,"as":1,"a":"Man Utd"}],"notes":["Sit back and enjoy all 32 goals from Saturday and Sunday’s nine Premier League matches!"]},"cl":{"competition":"Champions League","vid":"AUzZRVcHmsw","title":"EVERY Champions League Goal From Matchday 6 | Highlights","published":"2026-12-10T18:16:47+00:00","len":2053,"chapters":[],"notes":["Watch the full goal highlights showcasing every single goal scored during Matchday 6 of the UEFA Champions League 2026/27 season!","Kylian Mbappé impressed for Real Madrid as his side defeated Arsenal at the Emirates and Porto came from behind to beat Liverpool at Anfield. All this and more during Matchday 6 action in the Champions League.","Which goal was your favourite?"]}},"updated":"2026-12-14T10:55:00Z","tables":{"pl":{"round":"Matchweek 15","zones":[{"from":1,"to":4,"label":"Champions League places"},{"from":18,"to":20,"label":"Relegation"}],"rows":[{"pos":1,"team":"Arsenal","p":15,"w":10,"d":4,"l":1,"gf":25,"ga":12,"pts":34,"form":"DDDDW","next":{"opp":"Man Utd","home":true,"date":"2026-12-20"}},{"pos":2,"team":"Man City","p":15,"w":8,"d":4,"l":3,"gf":30,"ga":20,"pts":28,"form":"DDWDD","next":{"opp":"Hull","home":true,"date":"2026-12-19"}},{"pos":3,"team":"Brighton","p":15,"w":8,"d":3,"l":4,"gf":28,"ga":11,"pts":27,"form":"LLDDW","next":{"opp":"Ipswich","home":true,"date":"2026-12-20"}},{"pos":4,"team":"Liverpool","p":15,"w":7,"d":5,"l":3,"gf":21,"ga":15,"pts":26,"form":"WDWLD","next":{"opp":"Spurs","home":true,"date":"2026-12-19"}},{"pos":5,"team":"Brentford","p":15,"w":6,"d":7,"l":2,"gf":28,"ga":13,"pts":25,"form":"WWDDW","next":{"opp":"Newcastle","home":true,"date":"2026-12-19"}},{"pos":6,"team":"Leeds","p":15,"w":6,"d":6,"l":3,"gf":19,"ga":12,"pts":24,"form":"WWLWD","next":{"opp":"Fulham","home":true,"date":"2026-12-19"}},{"pos":7,"team":"Chelsea","p":15,"w":7,"d":2,"l":6,"gf":30,"ga":27,"pts":23,"form":"LLWWD","next":{"opp":"Aston Villa","home":true,"date":"2026-12-21"}},{"pos":8,"team":"Aston Villa","p":15,"w":5,"d":7,"l":3,"gf":27,"ga":23,"pts":22,"form":"DDWDW","next":{"opp":"Chelsea","home":false,"date":"2026-12-21"}},{"pos":9,"team":"Newcastle","p":15,"w":6,"d":4,"l":5,"gf":21,"ga":20,"pts":22,"form":"DWWLW","next":{"opp":"Brentford","home":false,"date":"2026-12-19"}},{"pos":10,"team":"Bournemouth","p":15,"w":6,"d":4,"l":5,"gf":21,"ga":21,"pts":22,"form":"WWDLL","next":{"opp":"Coventry","home":true,"date":"2026-12-19"}},{"pos":11,"team":"Hull","p":14,"w":5,"d":6,"l":3,"gf":19,"ga":14,"pts":21,"form":"LWWDW","next":{"opp":"Spurs","home":true,"date":"2026-12-14"}},{"pos":12,"team":"Spurs","p":14,"w":5,"d":5,"l":4,"gf":16,"ga":13,"pts":20,"form":"LWWDD","next":{"opp":"Hull","home":false,"date":"2026-12-14"}},{"pos":13,"team":"Everton","p":15,"w":4,"d":6,"l":5,"gf":17,"ga":21,"pts":18,"form":"LDLDL","next":{"opp":"Nott'm Forest","home":false,"date":"2026-12-20"}},{"pos":14,"team":"Nott'm Forest","p":15,"w":3,"d":6,"l":6,"gf":15,"ga":20,"pts":15,"form":"LWDDD","next":{"opp":"Everton","home":true,"date":"2026-12-20"}},{"pos":15,"team":"Coventry","p":15,"w":5,"d":0,"l":10,"gf":16,"ga":33,"pts":15,"form":"WLWLL","next":{"opp":"Bournemouth","home":false,"date":"2026-12-19"}},{"pos":16,"team":"Fulham","p":15,"w":2,"d":7,"l":6,"gf":15,"ga":20,"pts":13,"form":"DLDDL","next":{"opp":"Leeds","home":false,"date":"2026-12-19"}},{"pos":17,"team":"Sunderland","p":15,"w":3,"d":4,"l":8,"gf":12,"ga":23,"pts":13,"form":"DLLWD","next":{"opp":"Crystal Palace","home":true,"date":"2026-12-20"}},{"pos":18,"team":"Ipswich","p":15,"w":3,"d":3,"l":9,"gf":18,"ga":31,"pts":12,"form":"LDLLL","next":{"opp":"Brighton","home":false,"date":"2026-12-20"}},{"pos":19,"team":"Man Utd","p":15,"w":2,"d":5,"l":8,"gf":19,"ga":32,"pts":11,"form":"LLLWL","next":{"opp":"Arsenal","home":false,"date":"2026-12-20"}},{"pos":20,"team":"Crystal Palace","p":15,"w":3,"d":2,"l":10,"gf":20,"ga":36,"pts":11,"form":"LLLDW","next":{"opp":"Sunderland","home":false,"date":"2026-12-20"}}]},"cl":{"round":"Matchday 6","zones":[{"from":1,"to":8,"label":"Straight to the last 16"},{"from":9,"to":24,"label":"Knockout play-offs"},{"from":25,"to":36,"label":"Out"}],"rows":[{"pos":1,"team":"Real Madrid","p":6,"w":6,"d":0,"l":0,"gf":22,"ga":10,"pts":18,"form":"WWWWW","next":{"opp":"LASK","home":true,"date":"2027-01-19"}},{"pos":2,"team":"Barcelona","p":6,"w":5,"d":0,"l":1,"gf":20,"ga":8,"pts":15,"form":"WLWWW","next":{"opp":"Sporting CP","home":false,"date":"2027-01-20"}},{"pos":3,"team":"Paris","p":6,"w":4,"d":2,"l":0,"gf":23,"ga":8,"pts":14,"form":"WWWDD","next":{"opp":"Como","home":false,"date":"2027-01-20"}},{"pos":4,"team":"Como","p":6,"w":4,"d":1,"l":1,"gf":20,"ga":6,"pts":13,"form":"LWWWD","next":{"opp":"Paris","home":true,"date":"2027-01-20"}},{"pos":5,"team":"Real Betis","p":6,"w":4,"d":1,"l":1,"gf":10,"ga":6,"pts":13,"form":"WWLWD","next":{"opp":"Arsenal","home":true,"date":"2027-01-20"}},{"pos":6,"team":"B. Dortmund","p":6,"w":4,"d":1,"l":1,"gf":10,"ga":7,"pts":13,"form":"LWWDW","next":{"opp":"Aston Villa","home":false,"date":"2027-01-19"}},{"pos":7,"team":"Liverpool","p":6,"w":4,"d":0,"l":2,"gf":18,"ga":12,"pts":12,"form":"WWLWL","next":{"opp":"Inter","home":false,"date":"2027-01-19"}},{"pos":8,"team":"Sporting CP","p":6,"w":3,"d":2,"l":1,"gf":10,"ga":6,"pts":11,"form":"WLWDD","next":{"opp":"Barcelona","home":true,"date":"2027-01-20"}},{"pos":9,"team":"Arsenal","p":6,"w":3,"d":2,"l":1,"gf":11,"ga":8,"pts":11,"form":"WDWDL","next":{"opp":"Real Betis","home":false,"date":"2027-01-20"}},{"pos":10,"team":"Aston Villa","p":6,"w":3,"d":1,"l":2,"gf":13,"ga":8,"pts":10,"form":"WWLLD","next":{"opp":"B. Dortmund","home":true,"date":"2027-01-19"}},{"pos":11,"team":"Man City","p":6,"w":3,"d":1,"l":2,"gf":15,"ga":11,"pts":10,"form":"LWWDL","next":{"opp":"Lens","home":false,"date":"2027-01-20"}},{"pos":12,"team":"Galatasaray","p":6,"w":3,"d":1,"l":2,"gf":12,"ga":12,"pts":10,"form":"LWWWD","next":{"opp":"Feyenoord","home":true,"date":"2027-01-19"}},{"pos":13,"team":"Inter","p":6,"w":3,"d":0,"l":3,"gf":11,"ga":8,"pts":9,"form":"LWWWL","next":{"opp":"Liverpool","home":true,"date":"2027-01-19"}},{"pos":14,"team":"Porto","p":6,"w":3,"d":0,"l":3,"gf":9,"ga":8,"pts":9,"form":"LLWWW","next":{"opp":"Slavia Praha","home":true,"date":"2027-01-19"}},{"pos":15,"team":"Club Brugge","p":6,"w":3,"d":0,"l":3,"gf":12,"ga":12,"pts":9,"form":"WWWLL","next":{"opp":"Stuttgart","home":false,"date":"2027-01-19"}},{"pos":16,"team":"Villarreal","p":6,"w":3,"d":0,"l":3,"gf":13,"ga":16,"pts":9,"form":"WLLWW","next":{"opp":"Fenerbahçe","home":false,"date":"2027-01-20"}},{"pos":17,"team":"Fenerbahçe","p":6,"w":2,"d":3,"l":1,"gf":9,"ga":13,"pts":9,"form":"LDWWD","next":{"opp":"Villarreal","home":true,"date":"2027-01-20"}},{"pos":18,"team":"Bayern München","p":6,"w":2,"d":2,"l":2,"gf":16,"ga":12,"pts":8,"form":"DDWLL","next":{"opp":"Man Utd","home":false,"date":"2027-01-20"}},{"pos":19,"team":"Atleti","p":6,"w":2,"d":2,"l":2,"gf":7,"ga":6,"pts":8,"form":"WDLWD","next":{"opp":"Bodø/Glimt","home":false,"date":"2027-01-19"}},{"pos":20,"team":"Man Utd","p":6,"w":2,"d":2,"l":2,"gf":11,"ga":11,"pts":8,"form":"LLWDD","next":{"opp":"Bayern München","home":true,"date":"2027-01-20"}},{"pos":21,"team":"Shakhtar","p":6,"w":2,"d":1,"l":3,"gf":7,"ga":5,"pts":7,"form":"WLLLW","next":{"opp":"Leipzig","home":false,"date":"2027-01-20"}},{"pos":22,"team":"LASK","p":6,"w":2,"d":1,"l":3,"gf":12,"ga":12,"pts":7,"form":"LWWLD","next":{"opp":"Real Madrid","home":false,"date":"2027-01-19"}},{"pos":23,"team":"Stuttgart","p":6,"w":2,"d":1,"l":3,"gf":7,"ga":7,"pts":7,"form":"WDLLL","next":{"opp":"Club Brugge","home":true,"date":"2027-01-19"}},{"pos":24,"team":"Viking","p":6,"w":2,"d":1,"l":3,"gf":12,"ga":14,"pts":7,"form":"DLWLW","next":{"opp":"PSV","home":true,"date":"2027-01-20"}},{"pos":25,"team":"Napoli","p":6,"w":2,"d":1,"l":3,"gf":10,"ga":14,"pts":7,"form":"LWLDW","next":{"opp":"Sabah","home":false,"date":"2027-01-20"}},{"pos":26,"team":"Leipzig","p":6,"w":2,"d":1,"l":3,"gf":9,"ga":13,"pts":7,"form":"WLLWD","next":{"opp":"Shakhtar","home":true,"date":"2027-01-20"}},{"pos":27,"team":"Lille","p":6,"w":2,"d":1,"l":3,"gf":7,"ga":11,"pts":7,"form":"LLDWW","next":{"opp":"S. Bratislava","home":true,"date":"2027-01-19"}},{"pos":28,"team":"Bodø/Glimt","p":6,"w":2,"d":1,"l":3,"gf":5,"ga":13,"pts":7,"form":"WLDWL","next":{"opp":"Atleti","home":true,"date":"2027-01-19"}},{"pos":29,"team":"Roma","p":6,"w":1,"d":3,"l":2,"gf":12,"ga":10,"pts":6,"form":"LWLDD","next":{"opp":"AEK Athens","home":false,"date":"2027-01-19"}},{"pos":30,"team":"Lens","p":6,"w":2,"d":0,"l":4,"gf":9,"ga":19,"pts":6,"form":"LLLLW","next":{"opp":"Man City","home":true,"date":"2027-01-20"}},{"pos":31,"team":"PSV","p":6,"w":1,"d":2,"l":3,"gf":5,"ga":10,"pts":5,"form":"LWLLD","next":{"opp":"Viking","home":false,"date":"2027-01-20"}},{"pos":32,"team":"Slavia Praha","p":6,"w":1,"d":1,"l":4,"gf":10,"ga":13,"pts":4,"form":"LDLLW","next":{"opp":"Porto","home":false,"date":"2027-01-19"}},{"pos":33,"team":"AEK Athens","p":6,"w":1,"d":1,"l":4,"gf":8,"ga":15,"pts":4,"form":"LLLLD","next":{"opp":"Roma","home":true,"date":"2027-01-19"}},{"pos":34,"team":"Feyenoord","p":6,"w":1,"d":0,"l":5,"gf":6,"ga":15,"pts":3,"form":"WLLLL","next":{"opp":"Galatasaray","home":false,"date":"2027-01-19"}},{"pos":35,"team":"Sabah","p":6,"w":1,"d":0,"l":5,"gf":7,"ga":18,"pts":3,"form":"WLLLL","next":{"opp":"Napoli","home":true,"date":"2027-01-20"}},{"pos":36,"team":"S. Bratislava","p":6,"w":0,"d":0,"l":6,"gf":1,"ga":22,"pts":0,"form":"LLLLL","next":{"opp":"Lille","home":false,"date":"2027-01-19"}}],"results":[{"date":"2026-12-08","h":"Villarreal","hs":4,"as":2,"a":"Sabah"},{"date":"2026-12-08","h":"Viking","hs":3,"as":2,"a":"Feyenoord"},{"date":"2026-12-08","h":"Bayern München","hs":3,"as":5,"a":"Slavia Praha"},{"date":"2026-12-08","h":"Barcelona","hs":2,"as":1,"a":"Man City"},{"date":"2026-12-08","h":"Roma","hs":0,"as":0,"a":"Sporting CP"},{"date":"2026-12-08","h":"Aston Villa","hs":1,"as":1,"a":"Paris"},{"date":"2026-12-08","h":"Man Utd","hs":1,"as":1,"a":"Leipzig"},{"date":"2026-12-08","h":"Napoli","hs":2,"as":1,"a":"Club Brugge"},{"date":"2026-12-08","h":"AEK Athens","hs":3,"as":3,"a":"Galatasaray"},{"date":"2026-12-09","h":"Real Betis","hs":0,"as":0,"a":"Como"},{"date":"2026-12-09","h":"S. Bratislava","hs":0,"as":3,"a":"Shakhtar"},{"date":"2026-12-09","h":"Liverpool","hs":1,"as":2,"a":"Porto"},{"date":"2026-12-09","h":"Arsenal","hs":2,"as":4,"a":"Real Madrid"},{"date":"2026-12-09","h":"B. Dortmund","hs":2,"as":1,"a":"Inter"},{"date":"2026-12-09","h":"PSV","hs":1,"as":1,"a":"Atleti"},{"date":"2026-12-09","h":"Stuttgart","hs":0,"as":1,"a":"Lille"},{"date":"2026-12-09","h":"LASK","hs":2,"as":2,"a":"Fenerbahçe"},{"date":"2026-12-09","h":"Lens","hs":4,"as":0,"a":"Bodø/Glimt"}]}}}</script>
+<script>
+{
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const nm=m=>m.part?`Part ${m.i+1} · ${fmt(m.t)}–${fmt(m.end)}`:m.title?m.title:`${m.h} ${m.hs}–${m.as} ${m.a}`;
+const ALIAS={'nottingham forest':"nott'm forest",'tottenham':'spurs','tottenham hotspur':'spurs','manchester city':'man city','manchester united':'man utd'};
+const key=s=>{s=String(s).toLowerCase().trim();return ALIAS[s]||s;};
+const day=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+let C={},T={},comp='pl',cur=0,player=null,embed=false,ready=false,first=true;
+
+// Turn one entry of data.json into what the page shows.
+function build(d,t){
+  const len=d.len||((d.chapters.at(-1)?.t||1500)+60);
+  let items=d.chapters.length?d.chapters.map(c=>({...c})):[];
+  if(!items.length)for(let s=0;s<len;s+=300)items.push({t:s,part:1});
+  items.forEach((m,i)=>{m.i=i;m.end=i<items.length-1?items[i+1].t:len;if(m.h)m.g=m.hs+m.as;});
+  const games=items.filter(m=>m.h);
+  const scored=(games.length?games:(t?.results||[]).map(r=>({...r,g:r.hs+r.as})));
+  const goals=scored.reduce((a,m)=>a+m.g,0);
+  const md=(d.title.match(/matchday\s*(\d+)/i)||[])[1], season=(d.title.match(/\d{4}\/\d{2}/)||[])[0];
+  const date=new Date(d.published).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  const top=scored.length?[...scored].sort((a,b)=>b.g-a.g)[0]:null;
+  return {vid:d.vid,len,items,games,scored,
+    h1:md?`${d.competition}, matchday ${md}`:goals?`${goals} goals, one weekend`:d.competition,
+    sub:[d.competition,season&&`${season} season`,`highlights posted ${date}`].filter(Boolean).join(' · '),
+    tot:[...(goals?[[goals,'goals',1],[scored.length,'matches']]:[]),[fmt(len),'reel length']],
+    src:`“${d.title}” on YouTube. `+(d.chapters.length?'Times come from the video’s own chapters.':'This video has no chapters, so it is split into 5-minute parts.'),
+    h2:top?`${top.h} ${top.hs}–${top.as} ${top.a} was the biggest haul`:'From the video’s description',
+    h2sub:top?(games.length?'Goals per match, from the scores in the video’s chapter list.':`Goals per match in ${t.round}, from the competition’s results.`):'',
+    notes:d.notes||[]};
+}
+const D=()=>C[comp], M=()=>C[comp].items;
+const url=m=>`https://www.youtube.com/watch?v=${encodeURIComponent(D().vid)}&t=${m.t}s`;
+
+function table(){
+  const t=T[comp];
+  if(!t){$('th2').textContent='Table not available yet';$('thsub').textContent='';$('tbl').innerHTML='';$('key').innerHTML='';return;}
+  $('th2').textContent=comp==='cl'?`League phase after ${t.round.toLowerCase()}`:`Table after ${t.round.toLowerCase()}`;
+  $('thsub').textContent='Form reads oldest to newest, so the right-hand result is the latest.'+(D().games.length?' Teams from the selected match are shaded.':'');
+  const zc=['var(--lime)','var(--acc)','var(--d)'];
+  const zone=p=>t.zones.findIndex(z=>p>=z.from&&p<=z.to);
+  const m=M()[cur], hit=new Set(m&&m.h?[key(m.h),key(m.a)]:[]);
+  $('tbl').innerHTML=`<thead><tr><th>#</th><th>Team</th><th>P</th><th class="hide-s">W</th><th class="hide-s">D</th><th class="hide-s">L</th><th>GD</th><th>Pts</th><th class="f">Form</th><th class="hide-s">Next</th></tr></thead><tbody>`+
+   t.rows.map(r=>{const z=zone(r.pos),gd=r.gf-r.ga;return `<tr class="${z>=0?'z'+(z+1):''}${hit.has(key(r.team))?' hit':''}">
+    <td>${r.pos}</td><td class="tm">${esc(r.team)}</td><td>${r.p}</td><td class="hide-s">${r.w}</td><td class="hide-s">${r.d}</td><td class="hide-s">${r.l}</td>
+    <td>${gd>0?'+':''}${gd}</td><td class="pts">${r.pts}</td>
+    <td class="f"><span class="fm" aria-label="Last results: ${esc(r.form)}">${[...(r.form||'')].map(x=>`<i class="${esc(x)}">${esc(x)}</i>`).join('')}</span></td>
+    <td class="hide-s nx">${r.next?`${r.next.home?'v':'at'} ${esc(r.next.opp)} · ${esc(day(r.next.date))}`:''}</td></tr>`}).join('')+'</tbody>';
+  $('key').innerHTML=t.zones.map((z,i)=>`<span style="--c:${zc[i]}">${esc(z.label)} (${z.from}–${z.to})</span>`).join('');
+}
+function header(){
+  const d=D();
+  document.documentElement.classList.toggle('cl',comp==='cl');
+  for(const a of document.querySelectorAll('#tabs a')){const on=a.dataset.c===comp;a.classList.toggle('on',on);a.setAttribute('aria-current',on?'page':'false');}
+  $('h1').textContent=d.h1; $('hsub').textContent=d.sub;
+  $('tot').innerHTML=d.tot.map(([n,l,g])=>`<div><span class="num${g?' g':''}">${esc(n)}</span><small>${esc(l)}</small></div>`).join('');
+  $('h2').textContent=d.h2; $('h2sub').textContent=d.h2sub;
+  $('ext').href=`https://www.youtube.com/watch?v=${encodeURIComponent(d.vid)}`;
+  $('q').style.display=d.games.length?'':'none';
+  const mx=Math.max(1,...d.scored.map(m=>m.g));
+  $('bars').innerHTML=[...d.scored].sort((a,b)=>b.g-a.g).map(m=>
+    `<div class="bar${m.g===mx?' top':''}"><span>${esc(`${m.h} ${m.hs}–${m.as} ${m.a}`)}</span><i><b style="width:${m.g/mx*100}%"></b><em>${m.g}</em></i></div>`).join('');
+  $('notes').textContent=d.games.length?'':d.notes.slice(1).join(' ');
+  modeNote();
+}
+function modeNote(){
+  const d=D(),w=d.games.length?'match':'part';
+  $('mode').textContent=embed?`Pick a ${w} to jump to it. Arrow keys skip between them. Video: ${d.src}`
+   :ready?`This preview can’t embed YouTube, so each ${w} opens the video at its start time on YouTube. Video: ${d.src}`
+   :`Video: ${d.src}`;
+}
+function render(){
+  const q=$('q').value.trim().toLowerCase(), its=M();
+  $('list').innerHTML=its.filter(m=>!m.h||!q||(m.h+' '+m.a).toLowerCase().includes(q)).map(m=>
+   `<a class="m${m.i===cur?' on':''}" data-i="${m.i}" href="${esc(url(m))}" target="_blank" rel="noopener">
+     <span class="t">${fmt(m.t)}</span>
+     ${m.h?`<span class="teams"><span>${esc(m.h)}</span><span>${esc(m.a)}</span></span><span class="score"><span>${m.hs}</span><span>${m.as}</span></span>`
+     :`<span class="teams"><span>${esc(m.title||'Part '+(m.i+1))}</span><span class="gl">to ${fmt(m.end)}</span></span><span></span>`}
+   </a>`).join('')||'<p class="sub">No match for that team.</p>';
+  $('tl').innerHTML=its.map(m=>`<a class="${m.i===cur?'on':''}" style="flex-grow:${m.end-m.t}" data-i="${m.i}" href="${esc(url(m))}" target="_blank" rel="noopener" title="${esc(nm(m))}">${esc(m.h?m.h.split(' ')[0]:fmt(m.t))}</a>`).join('');
+  const m=its[cur], d=D();
+  $('now').innerHTML=`Now: <b>${esc(nm(m))}</b>${m.part?'':` · ${fmt(m.t)}–${fmt(m.end)}`}`;
+  $('pbig').textContent=m.h?nm(m):d.h1;
+  $('plbl').textContent=m.h?`Match ${cur+1} of ${its.length} · ${m.g} goal${m.g===1?'':'s'}`:`${m.part?'Part':'Chapter'} ${cur+1} of ${its.length} · from ${fmt(m.t)}`;
+  $('pgo').href=url(m);
+  $('pgo').textContent=`▶ Watch from ${fmt(m.t)} on YouTube`;
+  table();
+}
+function go(i,play){
+  const n=M().length; cur=(i+n)%n; render();
+  if(embed&&player){player.seekTo(M()[cur].t,true);if(play)player.playVideo();}
+}
+function setComp(c){
+  if(!C[c])c=Object.keys(C)[0];
+  if(c===comp&&!first)return;
+  comp=c;cur=0;first=false;header();render();
+  if(embed&&player)player.cueVideoById(D().vid,0);
+}
+function pick(e){
+  const a=e.target.closest('[data-i]'); if(!a)return;
+  if(embed){e.preventDefault();go(+a.dataset.i,true);}
+  else{cur=+a.dataset.i;render();}
+}
+$('list').addEventListener('click',pick);
+$('tl').addEventListener('click',pick);
+$('prev').onclick=()=>go(cur-1,embed);
+$('next').onclick=()=>go(cur+1,embed);
+$('q').addEventListener('input',render);
+for(const a of document.querySelectorAll('[data-j]'))a.addEventListener('click',e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
+document.addEventListener('keydown',e=>{if(e.target.id==='q')return;if(e.key==='ArrowRight')go(cur+1,embed);if(e.key==='ArrowLeft')go(cur-1,embed);});
+const fromHash=()=>setComp(location.hash==='#champions-league'?'cl':'pl');
+window.addEventListener('hashchange',fromHash);
+
+function load(data){
+  T=data.tables||{};C={};for(const k in data.comps)C[k]=build(data.comps[k],T[k]);
+  if(data.updated)$('upd').textContent=`Videos and tables last checked ${new Date(data.updated).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}.`;
+  first=true;fromHash();
+}
+const seed=JSON.parse($('seed').textContent);
+load(seed);
+fetch('data.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.comps&&(d.updated||'')>(seed.updated||''))load(d);}).catch(()=>{});
+
+// Try the real YouTube player; fall back to links where embeds can't load.
+function fallback(){
+  if(embed)return; ready=true;
+  $('yt').style.display='none'; $('poster').style.display='block'; modeNote();
+}
+const timer=setTimeout(fallback,3500);
+window.onYouTubeIframeAPIReady=()=>{
+  try{
+    player=new YT.Player('yt',{videoId:D().vid,playerVars:{rel:0,playsinline:1},
+      events:{onReady:()=>{clearTimeout(timer);embed=true;ready=true;modeNote();
+        setInterval(()=>{if(player.getVideoData?.().video_id!==D().vid)return;const t=player.getCurrentTime?.()||0,its=M();let i=its.findIndex(m=>t>=m.t&&t<m.end);if(i<0)i=its.length-1;if(i!==cur){cur=i;render();}},1000);},
+        onError:()=>{clearTimeout(timer);embed=false;fallback();}}});
+  }catch(e){fallback();}
+};
+const s=document.createElement('script');
+s.src='https://www.youtube.com/iframe_api'; s.onerror=()=>{clearTimeout(timer);fallback();};
+document.body.appendChild(s);
+}
+</script>
+</body>
+</html>
