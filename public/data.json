@@ -82,7 +82,7 @@
    ]
   }
  },
- "updated": "2026-12-14T10:55:00Z",
+ "updated": "2026-12-14T22:33:55.772Z",
  "tables": {
   "pl": {
    "round": "Matchweek 15",
@@ -186,6 +186,23 @@
     },
     {
      "pos": 6,
+     "team": "Hull",
+     "p": 15,
+     "w": 6,
+     "d": 6,
+     "l": 3,
+     "gf": 21,
+     "ga": 14,
+     "pts": 24,
+     "form": "WWDWW",
+     "next": {
+      "opp": "Man City",
+      "home": false,
+      "date": "2026-12-19"
+     }
+    },
+    {
+     "pos": 7,
      "team": "Leeds",
      "p": 15,
      "w": 6,
@@ -202,7 +219,7 @@
      }
     },
     {
-     "pos": 7,
+     "pos": 8,
      "team": "Chelsea",
      "p": 15,
      "w": 7,
@@ -219,7 +236,7 @@
      }
     },
     {
-     "pos": 8,
+     "pos": 9,
      "team": "Aston Villa",
      "p": 15,
      "w": 5,
@@ -236,7 +253,7 @@
      }
     },
     {
-     "pos": 9,
+     "pos": 10,
      "team": "Newcastle",
      "p": 15,
      "w": 6,
@@ -253,7 +270,7 @@
      }
     },
     {
-     "pos": 10,
+     "pos": 11,
      "team": "Bournemouth",
      "p": 15,
      "w": 6,
@@ -270,37 +287,20 @@
      }
     },
     {
-     "pos": 11,
-     "team": "Hull",
-     "p": 14,
-     "w": 5,
-     "d": 6,
-     "l": 3,
-     "gf": 19,
-     "ga": 14,
-     "pts": 21,
-     "form": "LWWDW",
-     "next": {
-      "opp": "Spurs",
-      "home": true,
-      "date": "2026-12-14"
-     }
-    },
-    {
      "pos": 12,
      "team": "Spurs",
-     "p": 14,
+     "p": 15,
      "w": 5,
      "d": 5,
-     "l": 4,
+     "l": 5,
      "gf": 16,
-     "ga": 13,
+     "ga": 15,
      "pts": 20,
-     "form": "LWWDD",
+     "form": "WWDDL",
      "next": {
-      "opp": "Hull",
+      "opp": "Liverpool",
       "home": false,
-      "date": "2026-12-14"
+      "date": "2026-12-19"
      }
     },
     {
