@@ -82,7 +82,7 @@
    ]
   }
  },
- "updated": "2026-12-19T15:49:24.476Z",
+ "updated": "2026-12-19T18:57:51.933Z",
  "tables": {
   "pl": {
    "round": "Matchweek 16",
@@ -119,14 +119,14 @@
     {
      "pos": 2,
      "team": "Man City",
-     "p": 15,
-     "w": 8,
+     "p": 16,
+     "w": 9,
      "d": 4,
      "l": 3,
-     "gf": 30,
-     "ga": 20,
-     "pts": 28,
-     "form": "DDWDD",
+     "gf": 32,
+     "ga": 21,
+     "pts": 31,
+     "form": "DWDDW",
      "next": {
       "opp": "Newcastle",
       "home": false,
@@ -152,6 +152,23 @@
     },
     {
      "pos": 4,
+     "team": "Leeds",
+     "p": 16,
+     "w": 7,
+     "d": 6,
+     "l": 3,
+     "gf": 22,
+     "ga": 12,
+     "pts": 27,
+     "form": "WLWDW",
+     "next": {
+      "opp": "Aston Villa",
+      "home": false,
+      "date": "2026-12-26"
+     }
+    },
+    {
+     "pos": 5,
      "team": "Liverpool",
      "p": 15,
      "w": 7,
@@ -162,13 +179,13 @@
      "pts": 26,
      "form": "WDWLD",
      "next": {
-      "opp": "Spurs",
-      "home": true,
-      "date": "2026-12-19"
+      "opp": "Hull",
+      "home": false,
+      "date": "2026-12-26"
      }
     },
     {
-     "pos": 5,
+     "pos": 6,
      "team": "Brentford",
      "p": 16,
      "w": 6,
@@ -185,7 +202,7 @@
      }
     },
     {
-     "pos": 6,
+     "pos": 7,
      "team": "Newcastle",
      "p": 16,
      "w": 7,
@@ -202,36 +219,19 @@
      }
     },
     {
-     "pos": 7,
+     "pos": 8,
      "team": "Hull",
-     "p": 15,
+     "p": 16,
      "w": 6,
      "d": 6,
-     "l": 3,
-     "gf": 21,
-     "ga": 14,
+     "l": 4,
+     "gf": 22,
+     "ga": 16,
      "pts": 24,
-     "form": "WWDWW",
+     "form": "WDWWL",
      "next": {
       "opp": "Liverpool",
       "home": true,
-      "date": "2026-12-26"
-     }
-    },
-    {
-     "pos": 8,
-     "team": "Leeds",
-     "p": 15,
-     "w": 6,
-     "d": 6,
-     "l": 3,
-     "gf": 19,
-     "ga": 12,
-     "pts": 24,
-     "form": "WWLWD",
-     "next": {
-      "opp": "Aston Villa",
-      "home": false,
       "date": "2026-12-26"
      }
     },
@@ -254,6 +254,23 @@
     },
     {
      "pos": 10,
+     "team": "Bournemouth",
+     "p": 16,
+     "w": 6,
+     "d": 5,
+     "l": 5,
+     "gf": 22,
+     "ga": 22,
+     "pts": 23,
+     "form": "WDLLD",
+     "next": {
+      "opp": "Spurs",
+      "home": false,
+      "date": "2026-12-26"
+     }
+    },
+    {
+     "pos": 11,
      "team": "Aston Villa",
      "p": 15,
      "w": 5,
@@ -270,23 +287,6 @@
      }
     },
     {
-     "pos": 11,
-     "team": "Bournemouth",
-     "p": 15,
-     "w": 6,
-     "d": 4,
-     "l": 5,
-     "gf": 21,
-     "ga": 21,
-     "pts": 22,
-     "form": "WWDLL",
-     "next": {
-      "opp": "Spurs",
-      "home": false,
-      "date": "2026-12-26"
-     }
-    },
-    {
      "pos": 12,
      "team": "Spurs",
      "p": 15,
@@ -298,9 +298,9 @@
      "pts": 20,
      "form": "WWDDL",
      "next": {
-      "opp": "Liverpool",
-      "home": false,
-      "date": "2026-12-19"
+      "opp": "Bournemouth",
+      "home": true,
+      "date": "2026-12-26"
      }
     },
     {
@@ -322,6 +322,23 @@
     },
     {
      "pos": 14,
+     "team": "Coventry",
+     "p": 16,
+     "w": 5,
+     "d": 1,
+     "l": 10,
+     "gf": 17,
+     "ga": 34,
+     "pts": 16,
+     "form": "LWLLD",
+     "next": {
+      "opp": "Chelsea",
+      "home": true,
+      "date": "2026-12-27"
+     }
+    },
+    {
+     "pos": 15,
      "team": "Nott'm Forest",
      "p": 15,
      "w": 3,
@@ -338,33 +355,16 @@
      }
     },
     {
-     "pos": 15,
-     "team": "Coventry",
-     "p": 15,
-     "w": 5,
-     "d": 0,
-     "l": 10,
-     "gf": 16,
-     "ga": 33,
-     "pts": 15,
-     "form": "WLWLL",
-     "next": {
-      "opp": "Chelsea",
-      "home": true,
-      "date": "2026-12-27"
-     }
-    },
-    {
      "pos": 16,
      "team": "Fulham",
-     "p": 15,
+     "p": 16,
      "w": 2,
      "d": 7,
-     "l": 6,
+     "l": 7,
      "gf": 15,
-     "ga": 20,
+     "ga": 23,
      "pts": 13,
-     "form": "DLDDL",
+     "form": "LDDLL",
      "next": {
       "opp": "Brighton",
       "home": true,
