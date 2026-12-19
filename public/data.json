@@ -82,10 +82,10 @@
    ]
   }
  },
- "updated": "2026-12-19T13:05:15.252Z",
+ "updated": "2026-12-19T15:49:24.476Z",
  "tables": {
   "pl": {
-   "round": "Matchweek 15",
+   "round": "Matchweek 16",
    "zones": [
     {
      "from": 1,
@@ -128,9 +128,9 @@
      "pts": 28,
      "form": "DDWDD",
      "next": {
-      "opp": "Hull",
-      "home": true,
-      "date": "2026-12-19"
+      "opp": "Newcastle",
+      "home": false,
+      "date": "2026-12-26"
      }
     },
     {
@@ -170,14 +170,14 @@
     {
      "pos": 5,
      "team": "Brentford",
-     "p": 15,
+     "p": 16,
      "w": 6,
      "d": 7,
-     "l": 2,
-     "gf": 28,
-     "ga": 13,
+     "l": 3,
+     "gf": 29,
+     "ga": 17,
      "pts": 25,
-     "form": "WWDDW",
+     "form": "WDDWL",
      "next": {
       "opp": "Ipswich",
       "home": false,
@@ -186,6 +186,23 @@
     },
     {
      "pos": 6,
+     "team": "Newcastle",
+     "p": 16,
+     "w": 7,
+     "d": 4,
+     "l": 5,
+     "gf": 25,
+     "ga": 21,
+     "pts": 25,
+     "form": "WWLWW",
+     "next": {
+      "opp": "Man City",
+      "home": true,
+      "date": "2026-12-26"
+     }
+    },
+    {
+     "pos": 7,
      "team": "Hull",
      "p": 15,
      "w": 6,
@@ -196,13 +213,13 @@
      "pts": 24,
      "form": "WWDWW",
      "next": {
-      "opp": "Man City",
-      "home": false,
-      "date": "2026-12-19"
+      "opp": "Liverpool",
+      "home": true,
+      "date": "2026-12-26"
      }
     },
     {
-     "pos": 7,
+     "pos": 8,
      "team": "Leeds",
      "p": 15,
      "w": 6,
@@ -213,13 +230,13 @@
      "pts": 24,
      "form": "WWLWD",
      "next": {
-      "opp": "Fulham",
-      "home": true,
-      "date": "2026-12-19"
+      "opp": "Aston Villa",
+      "home": false,
+      "date": "2026-12-26"
      }
     },
     {
-     "pos": 8,
+     "pos": 9,
      "team": "Chelsea",
      "p": 15,
      "w": 7,
@@ -236,7 +253,7 @@
      }
     },
     {
-     "pos": 9,
+     "pos": 10,
      "team": "Aston Villa",
      "p": 15,
      "w": 5,
@@ -253,23 +270,6 @@
      }
     },
     {
-     "pos": 10,
-     "team": "Newcastle",
-     "p": 15,
-     "w": 6,
-     "d": 4,
-     "l": 5,
-     "gf": 21,
-     "ga": 20,
-     "pts": 22,
-     "form": "DWWLW",
-     "next": {
-      "opp": "Man City",
-      "home": true,
-      "date": "2026-12-26"
-     }
-    },
-    {
      "pos": 11,
      "team": "Bournemouth",
      "p": 15,
@@ -281,9 +281,9 @@
      "pts": 22,
      "form": "WWDLL",
      "next": {
-      "opp": "Coventry",
-      "home": true,
-      "date": "2026-12-19"
+      "opp": "Spurs",
+      "home": false,
+      "date": "2026-12-26"
      }
     },
     {
@@ -349,9 +349,9 @@
      "pts": 15,
      "form": "WLWLL",
      "next": {
-      "opp": "Bournemouth",
-      "home": false,
-      "date": "2026-12-19"
+      "opp": "Chelsea",
+      "home": true,
+      "date": "2026-12-27"
      }
     },
     {
@@ -366,9 +366,9 @@
      "pts": 13,
      "form": "DLDDL",
      "next": {
-      "opp": "Leeds",
-      "home": false,
-      "date": "2026-12-19"
+      "opp": "Brighton",
+      "home": true,
+      "date": "2026-12-26"
      }
     },
     {
