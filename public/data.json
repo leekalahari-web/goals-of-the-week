@@ -82,7 +82,7 @@
    ]
   }
  },
- "updated": "2026-12-14T22:33:55.772Z",
+ "updated": "2026-12-19T13:05:15.252Z",
  "tables": {
   "pl": {
    "round": "Matchweek 15",
@@ -179,9 +179,9 @@
      "pts": 25,
      "form": "WWDDW",
      "next": {
-      "opp": "Newcastle",
-      "home": true,
-      "date": "2026-12-19"
+      "opp": "Ipswich",
+      "home": false,
+      "date": "2026-12-26"
      }
     },
     {
@@ -264,9 +264,9 @@
      "pts": 22,
      "form": "DWWLW",
      "next": {
-      "opp": "Brentford",
-      "home": false,
-      "date": "2026-12-19"
+      "opp": "Man City",
+      "home": true,
+      "date": "2026-12-26"
      }
     },
     {
