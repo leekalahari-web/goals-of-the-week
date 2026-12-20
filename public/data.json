@@ -82,7 +82,7 @@
    ]
   }
  },
- "updated": "2026-12-19T21:48:28.822Z",
+ "updated": "2026-12-20T15:53:42.763Z",
  "tables": {
   "pl": {
    "round": "Matchweek 16",
@@ -162,9 +162,9 @@
      "pts": 27,
      "form": "LLDDW",
      "next": {
-      "opp": "Ipswich",
-      "home": true,
-      "date": "2026-12-20"
+      "opp": "Fulham",
+      "home": false,
+      "date": "2026-12-26"
      }
     },
     {
@@ -315,9 +315,9 @@
      "pts": 18,
      "form": "LDLDL",
      "next": {
-      "opp": "Nott'm Forest",
-      "home": false,
-      "date": "2026-12-20"
+      "opp": "Sunderland",
+      "home": true,
+      "date": "2026-12-26"
      }
     },
     {
@@ -349,9 +349,9 @@
      "pts": 15,
      "form": "LWDDD",
      "next": {
-      "opp": "Everton",
-      "home": true,
-      "date": "2026-12-20"
+      "opp": "Man Utd",
+      "home": false,
+      "date": "2026-12-27"
      }
     },
     {
@@ -383,9 +383,9 @@
      "pts": 13,
      "form": "DLLWD",
      "next": {
-      "opp": "Crystal Palace",
-      "home": true,
-      "date": "2026-12-20"
+      "opp": "Everton",
+      "home": false,
+      "date": "2026-12-26"
      }
     },
     {
@@ -400,9 +400,9 @@
      "pts": 12,
      "form": "LDLLL",
      "next": {
-      "opp": "Brighton",
-      "home": false,
-      "date": "2026-12-20"
+      "opp": "Brentford",
+      "home": true,
+      "date": "2026-12-26"
      }
     },
     {
@@ -434,9 +434,9 @@
      "pts": 11,
      "form": "LLLDW",
      "next": {
-      "opp": "Sunderland",
-      "home": false,
-      "date": "2026-12-20"
+      "opp": "Arsenal",
+      "home": true,
+      "date": "2026-12-27"
      }
     }
    ]
