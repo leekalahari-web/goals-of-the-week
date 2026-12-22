@@ -82,7 +82,7 @@
    ]
   }
  },
- "updated": "2026-12-21T21:55:37.040Z",
+ "updated": "2026-12-22T01:27:18.752Z",
  "tables": {
   "pl": {
    "round": "Matchweek 16",
@@ -203,6 +203,23 @@
     },
     {
      "pos": 7,
+     "team": "Aston Villa",
+     "p": 16,
+     "w": 6,
+     "d": 7,
+     "l": 3,
+     "gf": 29,
+     "ga": 23,
+     "pts": 25,
+     "form": "DWDWW",
+     "next": {
+      "opp": "Leeds",
+      "home": true,
+      "date": "2026-12-26"
+     }
+    },
+    {
+     "pos": 8,
      "team": "Newcastle",
      "p": 16,
      "w": 7,
@@ -219,7 +236,7 @@
      }
     },
     {
-     "pos": 8,
+     "pos": 9,
      "team": "Hull",
      "p": 16,
      "w": 6,
@@ -236,16 +253,16 @@
      }
     },
     {
-     "pos": 9,
+     "pos": 10,
      "team": "Chelsea",
-     "p": 15,
+     "p": 16,
      "w": 7,
      "d": 2,
-     "l": 6,
+     "l": 7,
      "gf": 30,
-     "ga": 27,
+     "ga": 29,
      "pts": 23,
-     "form": "LLWWD",
+     "form": "LWWDL",
      "next": {
       "opp": "Coventry",
       "home": false,
@@ -253,7 +270,7 @@
      }
     },
     {
-     "pos": 10,
+     "pos": 11,
      "team": "Bournemouth",
      "p": 16,
      "w": 6,
@@ -266,23 +283,6 @@
      "next": {
       "opp": "Spurs",
       "home": false,
-      "date": "2026-12-26"
-     }
-    },
-    {
-     "pos": 11,
-     "team": "Aston Villa",
-     "p": 15,
-     "w": 5,
-     "d": 7,
-     "l": 3,
-     "gf": 27,
-     "ga": 23,
-     "pts": 22,
-     "form": "DDWDW",
-     "next": {
-      "opp": "Leeds",
-      "home": true,
       "date": "2026-12-26"
      }
     },
