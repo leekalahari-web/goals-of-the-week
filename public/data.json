@@ -82,7 +82,7 @@
    ]
   }
  },
- "updated": "2026-12-22T01:27:18.752Z",
+ "updated": "2026-12-26T13:08:31.469Z",
  "tables": {
   "pl": {
    "round": "Matchweek 16",
@@ -179,9 +179,9 @@
      "pts": 27,
      "form": "WLWDW",
      "next": {
-      "opp": "Aston Villa",
+      "opp": "Hull",
       "home": false,
-      "date": "2026-12-26"
+      "date": "2026-12-29"
      }
     },
     {
@@ -213,9 +213,9 @@
      "pts": 25,
      "form": "DWDWW",
      "next": {
-      "opp": "Leeds",
+      "opp": "Liverpool",
       "home": true,
-      "date": "2026-12-26"
+      "date": "2026-12-30"
      }
     },
     {
