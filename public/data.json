@@ -82,7 +82,7 @@
    ]
   }
  },
- "updated": "2026-12-27T19:02:04.500Z",
+ "updated": "2026-12-27T21:50:11.994Z",
  "tables": {
   "pl": {
    "round": "Matchweek 17",
@@ -102,18 +102,18 @@
     {
      "pos": 1,
      "team": "Arsenal",
-     "p": 16,
+     "p": 17,
      "w": 11,
-     "d": 4,
+     "d": 5,
      "l": 1,
-     "gf": 28,
-     "ga": 14,
-     "pts": 37,
-     "form": "DDDWW",
+     "gf": 29,
+     "ga": 15,
+     "pts": 38,
+     "form": "DDWWD",
      "next": {
-      "opp": "Crystal Palace",
+      "opp": "Fulham",
       "home": false,
-      "date": "2026-12-27"
+      "date": "2026-12-30"
      }
     },
     {
@@ -407,6 +407,23 @@
     },
     {
      "pos": 19,
+     "team": "Crystal Palace",
+     "p": 17,
+     "w": 3,
+     "d": 4,
+     "l": 10,
+     "gf": 23,
+     "ga": 39,
+     "pts": 13,
+     "form": "LDWDD",
+     "next": {
+      "opp": "Bournemouth",
+      "home": true,
+      "date": "2026-12-30"
+     }
+    },
+    {
+     "pos": 20,
      "team": "Ipswich",
      "p": 17,
      "w": 3,
@@ -420,23 +437,6 @@
       "opp": "Chelsea",
       "home": true,
       "date": "2026-12-30"
-     }
-    },
-    {
-     "pos": 20,
-     "team": "Crystal Palace",
-     "p": 16,
-     "w": 3,
-     "d": 3,
-     "l": 10,
-     "gf": 22,
-     "ga": 38,
-     "pts": 12,
-     "form": "LLDWD",
-     "next": {
-      "opp": "Arsenal",
-      "home": true,
-      "date": "2026-12-27"
      }
     }
    ]
