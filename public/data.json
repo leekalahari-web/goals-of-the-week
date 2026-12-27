@@ -82,7 +82,7 @@
    ]
   }
  },
- "updated": "2026-12-27T01:24:00.104Z",
+ "updated": "2026-12-27T15:51:27.573Z",
  "tables": {
   "pl": {
    "round": "Matchweek 17",
@@ -264,9 +264,9 @@
      "pts": 23,
      "form": "LWWDL",
      "next": {
-      "opp": "Coventry",
+      "opp": "Ipswich",
       "home": false,
-      "date": "2026-12-27"
+      "date": "2026-12-30"
      }
     },
     {
@@ -366,9 +366,9 @@
      "pts": 16,
      "form": "LWLLD",
      "next": {
-      "opp": "Chelsea",
+      "opp": "Brentford",
       "home": true,
-      "date": "2026-12-27"
+      "date": "2026-12-30"
      }
     },
     {
