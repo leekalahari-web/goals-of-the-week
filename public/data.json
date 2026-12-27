@@ -82,7 +82,7 @@
    ]
   }
  },
- "updated": "2026-12-26T21:50:21.166Z",
+ "updated": "2026-12-27T01:24:00.104Z",
  "tables": {
   "pl": {
    "round": "Matchweek 17",
@@ -118,6 +118,23 @@
     },
     {
      "pos": 2,
+     "team": "Man City",
+     "p": 17,
+     "w": 10,
+     "d": 4,
+     "l": 3,
+     "gf": 34,
+     "ga": 22,
+     "pts": 34,
+     "form": "WDDWW",
+     "next": {
+      "opp": "Everton",
+      "home": false,
+      "date": "2026-12-29"
+     }
+    },
+    {
+     "pos": 3,
      "team": "Brighton",
      "p": 17,
      "w": 10,
@@ -129,23 +146,6 @@
      "form": "DDWWW",
      "next": {
       "opp": "Spurs",
-      "home": false,
-      "date": "2026-12-29"
-     }
-    },
-    {
-     "pos": 3,
-     "team": "Man City",
-     "p": 16,
-     "w": 9,
-     "d": 4,
-     "l": 3,
-     "gf": 32,
-     "ga": 21,
-     "pts": 31,
-     "form": "DWDDW",
-     "next": {
-      "opp": "Everton",
       "home": false,
       "date": "2026-12-29"
      }
@@ -238,14 +238,14 @@
     {
      "pos": 9,
      "team": "Newcastle",
-     "p": 16,
+     "p": 17,
      "w": 7,
      "d": 4,
-     "l": 5,
-     "gf": 25,
-     "ga": 21,
+     "l": 6,
+     "gf": 26,
+     "ga": 23,
      "pts": 25,
-     "form": "WWLWW",
+     "form": "WLWWL",
      "next": {
       "opp": "Nott'm Forest",
       "home": true,
