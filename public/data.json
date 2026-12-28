@@ -2,70 +2,77 @@
  "comps": {
   "pl": {
    "competition": "Premier League",
-   "vid": "TFIhX9GYG6k",
-   "title": "EVERY Goal From The Weekend’s Matches | 2026/27 Premier League Highlights",
-   "published": "2026-12-14T00:44:37+00:00",
-   "len": 257,
+   "vid": "q2NAxZXM52w",
+   "title": "EVERY Goal from Matchweek 17 | 2026/27 Premier League Highlights",
+   "published": "2026-12-28T00:00:18+00:00",
+   "len": null,
    "chapters": [
     {
      "t": 0,
-     "h": "Fulham",
+     "h": "Aston Villa",
+     "hs": 2,
+     "as": 0,
+     "a": "Leeds"
+    },
+    {
+     "t": 29,
+     "h": "Everton",
      "hs": 0,
      "as": 2,
-     "a": "Brentford"
+     "a": "Sunderland"
     },
     {
-     "t": 27,
-     "h": "Ipswich",
+     "t": 55,
+     "h": "Fulham",
      "hs": 0,
-     "as": 3,
-     "a": "Newcastle"
+     "as": 4,
+     "a": "Brighton"
     },
     {
-     "t": 58,
-     "h": "Man City",
-     "hs": 3,
-     "as": 3,
-     "a": "Chelsea"
-    },
-    {
-     "t": 91,
-     "h": "Arsenal",
-     "hs": 4,
-     "as": 1,
+     "t": 102,
+     "h": "Tottenham",
+     "hs": 1,
+     "as": 0,
      "a": "Bournemouth"
     },
     {
      "t": 120,
-     "h": "Brighton",
-     "hs": 2,
+     "h": "Hull",
+     "hs": 1,
      "as": 1,
-     "a": "Everton"
+     "a": "Liverpool"
     },
     {
-     "t": 141,
-     "h": "Sunderland",
-     "hs": 2,
+     "t": 148,
+     "h": "Newcastle",
+     "hs": 1,
      "as": 2,
-     "a": "Nottingham Forest"
+     "a": "Man City"
     },
     {
-     "t": 183,
+     "t": 192,
      "h": "Coventry",
-     "hs": 0,
-     "as": 6,
-     "a": "Aston Villa"
+     "hs": 1,
+     "as": 3,
+     "a": "Chelsea"
     },
     {
-     "t": 220,
-     "h": "Crystal Palace",
+     "t": 238,
+     "h": "Man Utd",
      "hs": 2,
+     "as": 0,
+     "a": "Nott'm Forest"
+    },
+    {
+     "t": 260,
+     "h": "Crystal Palace",
+     "hs": 1,
      "as": 1,
-     "a": "Man Utd"
+     "a": "Arsenal"
     }
    ],
    "notes": [
-    "Sit back and enjoy all 32 goals from Saturday and Sunday’s nine Premier League matches!"
+    "Enjoy every goal from Matchweek 17’s Festive Fixtures action in the Premier League!"
    ]
   },
   "cl": {
@@ -82,7 +89,7 @@
    ]
   }
  },
- "updated": "2026-12-27T21:50:11.994Z",
+ "updated": "2026-12-28T01:31:58.336Z",
  "tables": {
   "pl": {
    "round": "Matchweek 17",
