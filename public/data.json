@@ -89,7 +89,7 @@
    ]
   }
  },
- "updated": "2026-12-29T19:14:49.969Z",
+ "updated": "2026-12-29T21:56:23.834Z",
  "tables": {
   "pl": {
    "round": "Matchweek 17",
@@ -135,9 +135,9 @@
      "pts": 34,
      "form": "WDDWW",
      "next": {
-      "opp": "Everton",
-      "home": false,
-      "date": "2026-12-29"
+      "opp": "Spurs",
+      "home": true,
+      "date": "2027-01-03"
      }
     },
     {
@@ -150,11 +150,11 @@
      "gf": 36,
      "ga": 11,
      "pts": 33,
-     "form": "DDWWW",
+     "form": "DWWWD",
      "next": {
-      "opp": "Spurs",
-      "home": false,
-      "date": "2026-12-29"
+      "opp": "Man Utd",
+      "home": true,
+      "date": "2027-01-02"
      }
     },
     {
@@ -201,11 +201,11 @@
      "gf": 22,
      "ga": 14,
      "pts": 27,
-     "form": "LWDWL",
+     "form": "WDWLW",
      "next": {
-      "opp": "Hull",
-      "home": false,
-      "date": "2026-12-29"
+      "opp": "Everton",
+      "home": true,
+      "date": "2027-01-01"
      }
     },
     {
@@ -252,11 +252,11 @@
      "gf": 23,
      "ga": 17,
      "pts": 25,
-     "form": "DWWLD",
+     "form": "WWLDL",
      "next": {
-      "opp": "Leeds",
-      "home": true,
-      "date": "2026-12-29"
+      "opp": "Sunderland",
+      "home": false,
+      "date": "2027-01-02"
      }
     },
     {
@@ -286,11 +286,11 @@
      "gf": 18,
      "ga": 17,
      "pts": 23,
-     "form": "DDLLW",
+     "form": "DLLWD",
      "next": {
-      "opp": "Brighton",
-      "home": true,
-      "date": "2026-12-29"
+      "opp": "Man City",
+      "home": false,
+      "date": "2027-01-03"
      }
     },
     {
@@ -339,9 +339,9 @@
      "pts": 18,
      "form": "LDLLL",
      "next": {
-      "opp": "Man City",
-      "home": true,
-      "date": "2026-12-29"
+      "opp": "Leeds",
+      "home": false,
+      "date": "2027-01-01"
      }
     },
     {
