@@ -89,7 +89,7 @@
    ]
   }
  },
- "updated": "2026-12-30T19:13:11.242Z",
+ "updated": "2026-12-30T21:57:09.918Z",
  "tables": {
   "pl": {
    "round": "Matchweek 18",
@@ -116,11 +116,11 @@
      "gf": 29,
      "ga": 15,
      "pts": 38,
-     "form": "DDWWD",
+     "form": "DWWDW",
      "next": {
-      "opp": "Fulham",
-      "home": false,
-      "date": "2026-12-30"
+      "opp": "Ipswich",
+      "home": true,
+      "date": "2027-01-02"
      }
     },
     {
@@ -186,9 +186,9 @@
      "pts": 30,
      "form": "WLDWD",
      "next": {
-      "opp": "Aston Villa",
-      "home": false,
-      "date": "2026-12-30"
+      "opp": "Coventry",
+      "home": true,
+      "date": "2027-01-02"
      }
     },
     {
@@ -203,9 +203,9 @@
      "pts": 28,
      "form": "WDWWW",
      "next": {
-      "opp": "Liverpool",
-      "home": true,
-      "date": "2026-12-30"
+      "opp": "Bournemouth",
+      "home": false,
+      "date": "2027-01-02"
      }
     },
     {
@@ -218,11 +218,11 @@
      "gf": 29,
      "ga": 17,
      "pts": 26,
-     "form": "DDWLD",
+     "form": "DWLDW",
      "next": {
-      "opp": "Coventry",
-      "home": false,
-      "date": "2026-12-30"
+      "opp": "Crystal Palace",
+      "home": true,
+      "date": "2027-01-02"
      }
     },
     {
@@ -237,9 +237,9 @@
      "pts": 26,
      "form": "WWDLW",
      "next": {
-      "opp": "Ipswich",
-      "home": false,
-      "date": "2026-12-30"
+      "opp": "Newcastle",
+      "home": true,
+      "date": "2027-01-03"
      }
     },
     {
@@ -252,11 +252,11 @@
      "gf": 26,
      "ga": 23,
      "pts": 25,
-     "form": "WLWWL",
+     "form": "LWWLD",
      "next": {
-      "opp": "Nott'm Forest",
-      "home": true,
-      "date": "2026-12-30"
+      "opp": "Chelsea",
+      "home": false,
+      "date": "2027-01-03"
      }
     },
     {
@@ -303,11 +303,11 @@
      "gf": 22,
      "ga": 23,
      "pts": 23,
-     "form": "DLLDL",
+     "form": "LLDLW",
      "next": {
-      "opp": "Crystal Palace",
-      "home": false,
-      "date": "2026-12-30"
+      "opp": "Aston Villa",
+      "home": true,
+      "date": "2027-01-02"
      }
     },
     {
@@ -337,11 +337,11 @@
      "gf": 17,
      "ga": 23,
      "pts": 18,
-     "form": "DDDWL",
+     "form": "DDWLD",
      "next": {
-      "opp": "Newcastle",
-      "home": false,
-      "date": "2026-12-30"
+      "opp": "Fulham",
+      "home": true,
+      "date": "2027-01-02"
      }
     },
     {
@@ -354,11 +354,11 @@
      "gf": 16,
      "ga": 25,
      "pts": 17,
-     "form": "LWDDW",
+     "form": "WDDWL",
      "next": {
-      "opp": "Man Utd",
-      "home": false,
-      "date": "2026-12-30"
+      "opp": "Hull",
+      "home": true,
+      "date": "2027-01-02"
      }
     },
     {
@@ -371,11 +371,11 @@
      "gf": 18,
      "ga": 37,
      "pts": 16,
-     "form": "WLLDL",
+     "form": "LLDLL",
      "next": {
-      "opp": "Brentford",
-      "home": true,
-      "date": "2026-12-30"
+      "opp": "Liverpool",
+      "home": false,
+      "date": "2027-01-02"
      }
     },
     {
@@ -388,11 +388,11 @@
      "gf": 23,
      "ga": 35,
      "pts": 14,
-     "form": "LWLLW",
+     "form": "WLLWW",
      "next": {
-      "opp": "Sunderland",
-      "home": true,
-      "date": "2026-12-30"
+      "opp": "Brighton",
+      "home": false,
+      "date": "2027-01-02"
      }
     },
     {
@@ -405,11 +405,11 @@
      "gf": 15,
      "ga": 27,
      "pts": 13,
-     "form": "DDLLL",
+     "form": "DLLLL",
      "next": {
-      "opp": "Arsenal",
-      "home": true,
-      "date": "2026-12-30"
+      "opp": "Nott'm Forest",
+      "home": false,
+      "date": "2027-01-02"
      }
     },
     {
@@ -422,11 +422,11 @@
      "gf": 23,
      "ga": 39,
      "pts": 13,
-     "form": "LDWDD",
+     "form": "DWDDL",
      "next": {
-      "opp": "Bournemouth",
-      "home": true,
-      "date": "2026-12-30"
+      "opp": "Brentford",
+      "home": false,
+      "date": "2027-01-02"
      }
     },
     {
@@ -441,9 +441,9 @@
      "pts": 13,
      "form": "LLLLD",
      "next": {
-      "opp": "Chelsea",
-      "home": true,
-      "date": "2026-12-30"
+      "opp": "Arsenal",
+      "home": false,
+      "date": "2027-01-02"
      }
     }
    ]
