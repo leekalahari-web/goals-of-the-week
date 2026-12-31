@@ -89,7 +89,7 @@
    ]
   }
  },
- "updated": "2026-12-30T21:57:09.918Z",
+ "updated": "2026-12-31T01:21:57.242Z",
  "tables": {
   "pl": {
    "round": "Matchweek 18",
@@ -109,13 +109,13 @@
     {
      "pos": 1,
      "team": "Arsenal",
-     "p": 17,
-     "w": 11,
+     "p": 18,
+     "w": 12,
      "d": 5,
      "l": 1,
-     "gf": 29,
-     "ga": 15,
-     "pts": 38,
+     "gf": 31,
+     "ga": 16,
+     "pts": 41,
      "form": "DWWDW",
      "next": {
       "opp": "Ipswich",
@@ -159,6 +159,23 @@
     },
     {
      "pos": 4,
+     "team": "Liverpool",
+     "p": 18,
+     "w": 9,
+     "d": 6,
+     "l": 3,
+     "gf": 29,
+     "ga": 19,
+     "pts": 33,
+     "form": "LDWDW",
+     "next": {
+      "opp": "Coventry",
+      "home": true,
+      "date": "2027-01-02"
+     }
+    },
+    {
+     "pos": 5,
      "team": "Leeds",
      "p": 18,
      "w": 8,
@@ -175,49 +192,15 @@
      }
     },
     {
-     "pos": 5,
-     "team": "Liverpool",
-     "p": 17,
-     "w": 8,
-     "d": 6,
-     "l": 3,
-     "gf": 24,
-     "ga": 17,
-     "pts": 30,
-     "form": "WLDWD",
-     "next": {
-      "opp": "Coventry",
-      "home": true,
-      "date": "2027-01-02"
-     }
-    },
-    {
      "pos": 6,
-     "team": "Aston Villa",
-     "p": 17,
-     "w": 7,
-     "d": 7,
-     "l": 3,
-     "gf": 31,
-     "ga": 23,
-     "pts": 28,
-     "form": "WDWWW",
-     "next": {
-      "opp": "Bournemouth",
-      "home": false,
-      "date": "2027-01-02"
-     }
-    },
-    {
-     "pos": 7,
      "team": "Brentford",
-     "p": 17,
-     "w": 6,
+     "p": 18,
+     "w": 7,
      "d": 8,
      "l": 3,
-     "gf": 29,
-     "ga": 17,
-     "pts": 26,
+     "gf": 32,
+     "ga": 18,
+     "pts": 29,
      "form": "DWLDW",
      "next": {
       "opp": "Crystal Palace",
@@ -226,16 +209,16 @@
      }
     },
     {
-     "pos": 8,
+     "pos": 7,
      "team": "Chelsea",
-     "p": 17,
-     "w": 8,
+     "p": 18,
+     "w": 9,
      "d": 2,
      "l": 7,
-     "gf": 33,
+     "gf": 37,
      "ga": 30,
-     "pts": 26,
-     "form": "WWDLW",
+     "pts": 29,
+     "form": "WDLWW",
      "next": {
       "opp": "Newcastle",
       "home": true,
@@ -243,15 +226,32 @@
      }
     },
     {
+     "pos": 8,
+     "team": "Aston Villa",
+     "p": 18,
+     "w": 7,
+     "d": 7,
+     "l": 4,
+     "gf": 33,
+     "ga": 28,
+     "pts": 28,
+     "form": "DWWWL",
+     "next": {
+      "opp": "Bournemouth",
+      "home": false,
+      "date": "2027-01-02"
+     }
+    },
+    {
      "pos": 9,
      "team": "Newcastle",
-     "p": 17,
+     "p": 18,
      "w": 7,
-     "d": 4,
+     "d": 5,
      "l": 6,
-     "gf": 26,
-     "ga": 23,
-     "pts": 25,
+     "gf": 28,
+     "ga": 25,
+     "pts": 26,
      "form": "LWWLD",
      "next": {
       "opp": "Chelsea",
@@ -261,6 +261,23 @@
     },
     {
      "pos": 10,
+     "team": "Bournemouth",
+     "p": 18,
+     "w": 7,
+     "d": 5,
+     "l": 6,
+     "gf": 24,
+     "ga": 23,
+     "pts": 26,
+     "form": "LLDLW",
+     "next": {
+      "opp": "Aston Villa",
+      "home": true,
+      "date": "2027-01-02"
+     }
+    },
+    {
+     "pos": 11,
      "team": "Hull",
      "p": 18,
      "w": 6,
@@ -277,7 +294,7 @@
      }
     },
     {
-     "pos": 11,
+     "pos": 12,
      "team": "Spurs",
      "p": 18,
      "w": 6,
@@ -294,24 +311,24 @@
      }
     },
     {
-     "pos": 12,
-     "team": "Bournemouth",
-     "p": 17,
-     "w": 6,
-     "d": 5,
-     "l": 6,
-     "gf": 22,
-     "ga": 23,
-     "pts": 23,
-     "form": "LLDLW",
+     "pos": 13,
+     "team": "Nott'm Forest",
+     "p": 18,
+     "w": 4,
+     "d": 7,
+     "l": 7,
+     "gf": 19,
+     "ga": 25,
+     "pts": 19,
+     "form": "DDWLD",
      "next": {
-      "opp": "Aston Villa",
+      "opp": "Fulham",
       "home": true,
       "date": "2027-01-02"
      }
     },
     {
-     "pos": 13,
+     "pos": 14,
      "team": "Everton",
      "p": 18,
      "w": 4,
@@ -328,31 +345,31 @@
      }
     },
     {
-     "pos": 14,
-     "team": "Nott'm Forest",
-     "p": 17,
+     "pos": 15,
+     "team": "Man Utd",
+     "p": 18,
      "w": 4,
-     "d": 6,
-     "l": 7,
-     "gf": 17,
-     "ga": 23,
-     "pts": 18,
-     "form": "DDWLD",
+     "d": 5,
+     "l": 9,
+     "gf": 25,
+     "ga": 35,
+     "pts": 17,
+     "form": "WLLWW",
      "next": {
-      "opp": "Fulham",
-      "home": true,
+      "opp": "Brighton",
+      "home": false,
       "date": "2027-01-02"
      }
     },
     {
-     "pos": 15,
+     "pos": 16,
      "team": "Sunderland",
-     "p": 17,
+     "p": 18,
      "w": 4,
      "d": 5,
-     "l": 8,
+     "l": 9,
      "gf": 16,
-     "ga": 25,
+     "ga": 27,
      "pts": 17,
      "form": "WDDWL",
      "next": {
@@ -362,14 +379,14 @@
      }
     },
     {
-     "pos": 16,
+     "pos": 17,
      "team": "Coventry",
-     "p": 17,
+     "p": 18,
      "w": 5,
      "d": 1,
-     "l": 11,
-     "gf": 18,
-     "ga": 37,
+     "l": 12,
+     "gf": 19,
+     "ga": 40,
      "pts": 16,
      "form": "LLDLL",
      "next": {
@@ -379,31 +396,14 @@
      }
     },
     {
-     "pos": 17,
-     "team": "Man Utd",
-     "p": 17,
-     "w": 3,
-     "d": 5,
-     "l": 9,
-     "gf": 23,
-     "ga": 35,
-     "pts": 14,
-     "form": "WLLWW",
-     "next": {
-      "opp": "Brighton",
-      "home": false,
-      "date": "2027-01-02"
-     }
-    },
-    {
      "pos": 18,
      "team": "Fulham",
-     "p": 17,
+     "p": 18,
      "w": 2,
      "d": 7,
-     "l": 8,
-     "gf": 15,
-     "ga": 27,
+     "l": 9,
+     "gf": 16,
+     "ga": 29,
      "pts": 13,
      "form": "DLLLL",
      "next": {
@@ -415,12 +415,12 @@
     {
      "pos": 19,
      "team": "Crystal Palace",
-     "p": 17,
+     "p": 18,
      "w": 3,
      "d": 4,
-     "l": 10,
+     "l": 11,
      "gf": 23,
-     "ga": 39,
+     "ga": 41,
      "pts": 13,
      "form": "DWDDL",
      "next": {
@@ -432,14 +432,14 @@
     {
      "pos": 20,
      "team": "Ipswich",
-     "p": 17,
+     "p": 18,
      "w": 3,
      "d": 4,
-     "l": 10,
+     "l": 11,
      "gf": 18,
-     "ga": 35,
+     "ga": 39,
      "pts": 13,
-     "form": "LLLLD",
+     "form": "LLLDL",
      "next": {
       "opp": "Arsenal",
       "home": false,
