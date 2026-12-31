@@ -2,77 +2,77 @@
  "comps": {
   "pl": {
    "competition": "Premier League",
-   "vid": "q2NAxZXM52w",
-   "title": "EVERY Goal from Matchweek 17 | 2026/27 Premier League Highlights",
-   "published": "2026-12-28T00:00:18+00:00",
+   "vid": "Czmqy_hln3M",
+   "title": "EVERY Goal from Matchweek 18 | 2026/27 Premier League Highlights",
+   "published": "2026-12-31T01:17:30+00:00",
    "len": null,
    "chapters": [
     {
      "t": 0,
-     "h": "Aston Villa",
-     "hs": 2,
-     "as": 0,
+     "h": "Hull",
+     "hs": 0,
+     "as": 5,
      "a": "Leeds"
     },
     {
-     "t": 29,
-     "h": "Everton",
-     "hs": 0,
-     "as": 2,
-     "a": "Sunderland"
-    },
-    {
-     "t": 55,
-     "h": "Fulham",
-     "hs": 0,
-     "as": 4,
+     "t": 28,
+     "h": "Spurs",
+     "hs": 1,
+     "as": 1,
      "a": "Brighton"
     },
     {
-     "t": 102,
-     "h": "Tottenham",
-     "hs": 1,
-     "as": 0,
-     "a": "Bournemouth"
-    },
-    {
-     "t": 120,
-     "h": "Hull",
-     "hs": 1,
-     "as": 1,
-     "a": "Liverpool"
-    },
-    {
-     "t": 148,
-     "h": "Newcastle",
-     "hs": 1,
-     "as": 2,
-     "a": "Man City"
-    },
-    {
-     "t": 192,
+     "t": 61,
      "h": "Coventry",
      "hs": 1,
      "as": 3,
-     "a": "Chelsea"
+     "a": "Brentford"
     },
     {
-     "t": 238,
+     "t": 93,
+     "h": "Crystal Palace",
+     "hs": 0,
+     "as": 2,
+     "a": "Bournemouth"
+    },
+    {
+     "t": 107,
+     "h": "Fulham",
+     "hs": 1,
+     "as": 2,
+     "a": "Arsenal"
+    },
+    {
+     "t": 138,
      "h": "Man Utd",
      "hs": 2,
      "as": 0,
-     "a": "Nott'm Forest"
+     "a": "Sunderland"
     },
     {
-     "t": 260,
-     "h": "Crystal Palace",
-     "hs": 1,
-     "as": 1,
-     "a": "Arsenal"
+     "t": 173,
+     "h": "Newcastle",
+     "hs": 2,
+     "as": 2,
+     "a": "Nott’m Forest"
+    },
+    {
+     "t": 206,
+     "h": "Aston Villa",
+     "hs": 2,
+     "as": 5,
+     "a": "Liverpool"
+    },
+    {
+     "t": 251,
+     "h": "Ipswich",
+     "hs": 0,
+     "as": 4,
+     "a": "Chelsea"
     }
    ],
    "notes": [
-    "Enjoy every goal from Matchweek 17’s Festive Fixtures action in the Premier League!"
+    "ALL the goals from this weekend’s Premier League action!"
    ]
   },
   "cl": {
@@ -89,7 +89,7 @@
    ]
   }
  },
- "updated": "2026-12-31T01:21:57.242Z",
+ "updated": "2026-12-31T04:12:20.999Z",
  "tables": {
   "pl": {
    "round": "Matchweek 18",
