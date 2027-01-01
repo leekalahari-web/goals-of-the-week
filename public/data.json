@@ -89,7 +89,7 @@
    ]
   }
  },
- "updated": "2027-01-01T19:07:41.243Z",
+ "updated": "2027-01-01T21:51:32.925Z",
  "tables": {
   "pl": {
    "round": "Matchweek 18",
@@ -186,9 +186,9 @@
      "pts": 30,
      "form": "WDWLW",
      "next": {
-      "opp": "Everton",
+      "opp": "Man City",
       "home": true,
-      "date": "2027-01-01"
+      "date": "2027-01-06"
      }
     },
     {
@@ -339,9 +339,9 @@
      "pts": 19,
      "form": "DLLLD",
      "next": {
-      "opp": "Leeds",
-      "home": false,
-      "date": "2027-01-01"
+      "opp": "Aston Villa",
+      "home": true,
+      "date": "2027-01-05"
      }
     },
     {
