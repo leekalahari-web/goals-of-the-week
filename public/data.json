@@ -89,7 +89,7 @@
    ]
   }
  },
- "updated": "2027-01-02T09:54:43.912Z",
+ "updated": "2027-01-02T13:08:28.254Z",
  "tables": {
   "pl": {
    "round": "Matchweek 19",
@@ -152,9 +152,9 @@
      "pts": 34,
      "form": "DWWWD",
      "next": {
-      "opp": "Man Utd",
+      "opp": "Bournemouth",
       "home": true,
-      "date": "2027-01-02"
+      "date": "2027-01-05"
      }
     },
     {
@@ -356,9 +356,9 @@
      "pts": 17,
      "form": "WLLWW",
      "next": {
-      "opp": "Brighton",
-      "home": false,
-      "date": "2027-01-02"
+      "opp": "Newcastle",
+      "home": true,
+      "date": "2027-01-07"
      }
     },
     {
